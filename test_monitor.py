@@ -193,6 +193,7 @@ def test_start_from_home_says_home_only():
     assert title == "Zeekr: car started moving from home", title
     assert calls == []                                   # no lookup needed at home
     assert all("-27." not in t + b for t, b in e), e     # no coordinates
+    assert ("Zeekr: car started moving from home", "") in e, e   # no speed line
 
 
 def test_start_away_uses_suburb_of_parked_spot():

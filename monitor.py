@@ -200,10 +200,7 @@ class CarMonitor:
 
         if is_moving and not self.moving:
             if self.notify_movement:
-                events.append((
-                    f"Zeekr: car started moving from {self._describe_start(lat, lon)}",
-                    f"{speed:.0f} km/h" if speed > 0 else "",
-                ))
+                events.append((f"Zeekr: car started moving from {self._describe_start(lat, lon)}", ""))
             self.moving = True
         elif self.moving and speed == 0 and not fresh:
             # Re-arm only once the car is confirmed parked AND asleep: speed 0 and
